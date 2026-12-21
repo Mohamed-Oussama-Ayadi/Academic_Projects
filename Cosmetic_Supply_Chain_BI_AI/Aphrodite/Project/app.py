@@ -74,7 +74,7 @@ def send_email():
     server.starttls()
     
     # Login with the sender's email and app password (be sure to use an app password if 2FA is enabled)
-    server.login(sender, 'AzertyGom24240')  # Use your email password or an App password
+    server.login(sender, os.environ.get("SMTP_PASSWORD", ""))  # Use your email password or an App password
     
     # Send the email
     server.sendmail(sender, recipients, msg.as_string())

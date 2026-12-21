@@ -74,7 +74,7 @@ unsigned int SignUpDialog::getRan() const
 void SignUpDialog::sendMail()
 {
     //your email ,your password , smtp server ,port
-  smtp = new Smtp("nawel.kaabi@esprit.tn" , "vyuzogohebegjfox", "smtp.gmail.com",465);
+  smtp = new Smtp("nawel.kaabi@esprit.tn" , qEnvironmentVariable("SMTP_PASSWORD"), "smtp.gmail.com",465);
   connect(smtp, SIGNAL(status(QString)), this, SLOT(mailSent(QString)));
   std::srand(static_cast<unsigned int>(std::time(nullptr)));
   ran=std::rand();
